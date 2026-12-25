@@ -10,10 +10,29 @@ a { color: #1a5fb4; }
 </style>
 </head>
 <body>
+<div id="banco" hidden>
+<h1>Vuelta del banco</h1>
+<p id="banco-txt"></p>
+<p><a id="banco-ir" rel="noreferrer" style="display:inline-block;padding:14px 22px;border-radius:10px;background:#1a5fb4;color:#fff;text-decoration:none;font-weight:600">Terminar en Inversiones</a></p>
+<p>Hay que estar en la red de casa o con la VPN puesta. Esta página no guarda ni envía nada: solo pasa la respuesta del banco al servidor de casa. Si el botón no abre, copia la dirección entera de la barra del navegador y pégala en Inversiones → Bancos.</p>
+<hr>
+</div>
 <h1>Panel de vida</h1>
 <p>Panel de vida es una aplicación de uso personal y privado de Miguel Mieres. Funciona en un servidor doméstico y reúne en una sola página su correo, su calendario, sus tareas y sus archivos de Google Drive.</p>
 <p>No es un servicio público: no admite registros de otras personas y solo la usa su propietario con sus propias cuentas de Google.</p>
 <p><a href="privacidad.html">Política de privacidad</a></p>
 <p>Contacto: miguelmieres580@gmail.com</p>
+<script>
+// Vuelta de un banco (?code=… o ?error=…). Lo que trae va detrás de «#», que el navegador no manda a ningún servidor.
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (!q.get('state') || !(q.get('code') || q.get('error'))) return;
+  var v = new URLSearchParams();
+  ['code', 'state', 'error', 'error_description'].forEach(function (k) { if (q.get(k)) v.set(k, q.get(k)); });
+  document.getElementById('banco-txt').textContent = q.get('code') ? 'El banco ha dado el permiso. Falta un toque para terminar.' : 'El banco no ha dado el permiso. Pulsa para ver por qué.';
+  document.getElementById('banco-ir').href = 'http://192.168.0.105:3001/#banco?' + v.toString();
+  document.getElementById('banco').hidden = false;
+})();
+</script>
 </body>
 </html>
